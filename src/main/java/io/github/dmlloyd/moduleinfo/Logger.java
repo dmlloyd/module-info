@@ -2,7 +2,6 @@ package io.github.dmlloyd.moduleinfo;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  */
@@ -58,14 +57,4 @@ public interface Logger {
     }
 
     void debug(Throwable cause, String format, Object... args);
-
-    AtomicReference<Logger> loggerRef = new AtomicReference<>(STDOUT);
-
-    static void setLogger(Logger logger) {
-        loggerRef.set(logger);
-    }
-
-    static Logger getLogger() {
-        return loggerRef.get();
-    }
 }

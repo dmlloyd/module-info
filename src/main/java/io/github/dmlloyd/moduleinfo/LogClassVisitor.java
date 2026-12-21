@@ -6,18 +6,16 @@ import org.objectweb.asm.ModuleVisitor;
 /**
  */
 public class LogClassVisitor extends ClassVisitor {
-    public LogClassVisitor(final ClassVisitor cv) {
-        super(ModuleInfoCreator.ASM_VERSION, cv);
-    }
+    private final Logger logger;
 
-    public LogClassVisitor() {
-        this(null);
+    public LogClassVisitor(final ClassVisitor cv, final Logger logger) {
+        super(ModuleInfoCreator.ASM_VERSION, cv);
+        this.logger = logger;
     }
 
     public ModuleVisitor visitModule(final String name, final int access, final String version) {
         if (name == null)
             throw new IllegalArgumentException("No module name given");
-        final Logger logger = Logger.getLogger();
         logger.info("Using module name \"%s\"", name);
         if (version != null) {
             logger.info("Using module version \"%s\"", version);
