@@ -97,7 +97,7 @@ public class ModuleInfoCreator {
             commander.usage();
             return;
         }
-        creator.run();
+        creator.run(Logger.STDOUT);
     }
 
     public Path getModuleInfoYml() {
@@ -216,8 +216,7 @@ public class ModuleInfoCreator {
         return this;
     }
 
-    public void run() throws IOException, XMLStreamException {
-        final Logger log = Logger.getLogger();
+    public void run(final Logger log) throws IOException, XMLStreamException {
         if (moduleInfoYml == null) {
             log.debug("No module-info.yml given");
         } else {
@@ -225,7 +224,7 @@ public class ModuleInfoCreator {
         }
         final ClassWriter classWriter = new ClassWriter(0);
 
-        ClassVisitor miWriter = new LogClassVisitor(classWriter);
+        ClassVisitor miWriter = new LogClassVisitor(classWriter, log);
 
         // phase 0: setup
 
@@ -307,7 +306,7 @@ public class ModuleInfoCreator {
             }
             if (!name.matches(
                     "\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*(\\.\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)*")) {
-                Logger.getLogger().warn(
+                log.warn(
                         "Module name \"%s\" is not a valid Java module name! This may cause run time problems for downstream users.",
                         name);
             }

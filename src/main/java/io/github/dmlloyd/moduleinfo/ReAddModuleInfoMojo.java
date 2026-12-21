@@ -33,7 +33,6 @@ public class ReAddModuleInfoMojo extends AbstractMojo {
     public void execute() throws MojoExecutionException, MojoFailureException {
         byte[] buffer = new byte[16384];
         final Logger logger = new MojoLogger(getLog());
-        Logger.setLogger(logger);
         try (JarFile input = new JarFile(jarFile)) {
             File tmpFile = new File(jarFile.getParentFile(), jarFile.getName() + ".tmp");
             try (FileOutputStream fos = new FileOutputStream(tmpFile)) {

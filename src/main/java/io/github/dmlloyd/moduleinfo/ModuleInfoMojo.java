@@ -72,7 +72,6 @@ public class ModuleInfoMojo extends AbstractMojo {
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
         final Logger logger = new MojoLogger(getLog());
-        Logger.setLogger(logger);
         if (skip) {
             logger.info("Skipping module-info generation");
             return;
@@ -114,7 +113,7 @@ public class ModuleInfoMojo extends AbstractMojo {
             creator.setModuleVersion(moduleVersion);
         }
         try {
-            creator.run();
+            creator.run(logger);
         } catch (IOException e) {
             throw new MojoExecutionException("module-info.class generation failed", e);
         } catch (XMLStreamException e) {
